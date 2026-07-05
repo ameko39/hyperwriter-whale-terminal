@@ -868,6 +868,9 @@
       .theme-toggle {
         border-color: rgba(110, 168, 255, 0.3);
         color: var(--info);
+        min-width: 72px;
+        border-width: 1.5px;
+        box-shadow: inset 0 -2px 0 rgba(110, 168, 255, 0.48);
       }
 
       .top-actions {
@@ -4691,7 +4694,7 @@
           </span>
         </a>
         <span class="top-actions">
-          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle night reading mode">夜读</button>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle night reading mode">&#9790; 夜读</button>
           <button class="density-toggle" id="densityToggle" type="button" aria-label="Adjust font size">字号 标准</button>
           <button class="lang-toggle" id="languageToggle" type="button" aria-label="Switch language">中文</button>
           <span class="status-pill"><span class="dot" aria-hidden="true"></span>Hyperliquid RPC live</span>
@@ -5476,7 +5479,7 @@
         const nextTheme = theme === "night" ? "night" : "day";
         document.documentElement.dataset.theme = nextTheme;
         if (themeToggle) {
-          themeToggle.textContent = nextTheme === "night" ? "日稿" : "夜读";
+          themeToggle.textContent = nextTheme === "night" ? "\u2600 \u65e5\u7a3f" : "\u263e \u591c\u8bfb";
           themeToggle.setAttribute("aria-pressed", String(nextTheme === "night"));
           themeToggle.setAttribute("title", nextTheme === "night" ? "Switch to day manuscript" : "Switch to night reading");
         }

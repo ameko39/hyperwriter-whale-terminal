@@ -322,19 +322,20 @@
       }
 
       .theme-toggle {
-        min-width: 3.4cqw;
+        min-width: 5.2cqw;
         height: 1.74cqw;
-        border: 0.05cqw solid rgba(23, 24, 26, 0.48);
-        background: rgba(247, 244, 238, 0.38);
+        border: 0.08cqw solid rgba(47, 128, 237, 0.74);
+        background: rgba(247, 244, 238, 0.56);
         color: var(--ink);
         font-family: var(--mono);
-        font-size: 0.56cqw;
-        font-weight: 700;
-        letter-spacing: 0.08em;
+        font-size: 0.62cqw;
+        font-weight: 850;
+        letter-spacing: 0.04em;
+        box-shadow: inset 0 -0.12cqw 0 rgba(47, 128, 237, 0.52);
       }
 
       .theme-toggle:hover {
-        background: rgba(247, 244, 238, 0.66);
+        background: rgba(237, 229, 210, 0.9);
       }
 
       .hero {
@@ -1086,7 +1087,7 @@
           <a class="alert" href="#">Alerts</a>
           <a href="#">Reports</a>
           <a href="#">Notebook</a>
-          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle night reading mode">夜读</button>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle night reading mode">&#9790; 夜读</button>
           <span class="avatar">HW</span>
         </nav>
 
@@ -1212,7 +1213,7 @@
         const nextTheme = theme === "night" ? "night" : "day";
         document.documentElement.dataset.theme = nextTheme;
         if (themeToggle) {
-          themeToggle.textContent = nextTheme === "night" ? "日稿" : "夜读";
+          themeToggle.textContent = nextTheme === "night" ? "\u2600 \u65e5\u7a3f" : "\u263e \u591c\u8bfb";
           themeToggle.setAttribute("aria-pressed", String(nextTheme === "night"));
           themeToggle.setAttribute("title", nextTheme === "night" ? "Switch to day manuscript" : "Switch to night reading");
         }
