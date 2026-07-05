@@ -4,6 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>HyperWriter Whale Address Manuscript</title>
+    <script>
+      (() => {
+        try {
+          if (localStorage.getItem("hyperwriter-theme") === "night") {
+            document.documentElement.dataset.theme = "night";
+          }
+        } catch (error) {}
+      })();
+    </script>
     <style>
       :root {
         color-scheme: dark;
@@ -204,6 +213,56 @@
         --shell-max-w: 1440px;
       }
 
+      html[data-theme="night"] {
+        color-scheme: dark;
+        --abyss-0: #07101a;
+        --abyss-1: #07101a;
+        --abyss-2: #101827;
+        --abyss-3: #101827;
+        --abyss-4: #182236;
+        --ink-0: #ede3cf;
+        --ink-1: #d9cfbe;
+        --ink-2: #a79e8e;
+        --ink-3: #807867;
+        --cyan: #6ea8ff;
+        --green: #22d68b;
+        --pink: #ff5c8a;
+        --pink-2: #ff7a9d;
+        --amber: #d9a441;
+        --paper: #07101a;
+        --panel: rgba(18, 25, 36, 0.88);
+        --ink: #ede3cf;
+        --on-ink: #07101a;
+        --bg: #07101a;
+        --surface: rgba(18, 25, 36, 0.82);
+        --surface-2: rgba(21, 31, 47, 0.74);
+        --surface-3: rgba(7, 16, 26, 0.62);
+        --border: rgba(237, 227, 207, 0.34);
+        --border-hot: rgba(110, 168, 255, 0.48);
+        --border-safe: rgba(34, 214, 139, 0.36);
+        --border-risk: rgba(255, 92, 138, 0.44);
+        --text: #ede3cf;
+        --muted: #a79e8e;
+        --label: #807867;
+        --positive: #22d68b;
+        --negative: #ff7a9d;
+        --info: #6ea8ff;
+        --warning: #d9a441;
+        --glow-cyan: 0 0 28px rgba(110, 168, 255, 0.12);
+        --glow-green: 0 0 28px rgba(34, 214, 139, 0.12);
+        --glow-pink: 0 0 32px rgba(255, 92, 138, 0.13);
+        --panel-bg: rgba(18, 25, 36, 0.82);
+        --panel-border: rgba(237, 227, 207, 0.34);
+        --whale-card-bg: rgba(7, 14, 24, 0.92);
+        --whale-card-border: rgba(110, 168, 255, 0.22);
+        --whale-text: #ede3cf;
+        --whale-label: #8aa2bf;
+        --whale-weak: #65788d;
+        --whale-green: #22d68b;
+        --whale-pink: #ff5c8a;
+        --whale-cyan: #6ea8ff;
+      }
+
       body {
         background:
           url("assets/hyperwriter-whale-address-shell-4k.png") top center / cover no-repeat fixed,
@@ -225,6 +284,22 @@
 
       body::after {
         display: none;
+      }
+
+      html[data-theme="night"] body {
+        background:
+          linear-gradient(rgba(7, 16, 26, 0.82), rgba(7, 16, 26, 0.82)),
+          url("assets/hyperwriter-whale-address-shell-4k.png") top center / cover no-repeat fixed,
+          #07101a !important;
+        color: var(--ink) !important;
+      }
+
+      html[data-theme="night"] body::before {
+        background-image:
+          linear-gradient(rgba(110, 168, 255, 0.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(110, 168, 255, 0.07) 1px, transparent 1px);
+        opacity: 0.58;
+        mix-blend-mode: screen;
       }
 
       .app {
@@ -770,6 +845,7 @@
         white-space: nowrap;
       }
 
+      .theme-toggle,
       .lang-toggle,
       .density-toggle {
         min-height: var(--button-h);
@@ -787,6 +863,11 @@
       .density-toggle {
         border-color: rgba(0, 245, 160, 0.24);
         color: #bafde7;
+      }
+
+      .theme-toggle {
+        border-color: rgba(110, 168, 255, 0.3);
+        color: var(--info);
       }
 
       .top-actions {
@@ -3335,6 +3416,7 @@
 
         .brand,
         .status-pill,
+        .theme-toggle,
         .density-toggle,
         .lang-toggle,
         .btn {
@@ -3464,6 +3546,7 @@
       .chip,
       .semantic-tag,
       .status-pill,
+      .theme-toggle,
       .lang-toggle,
       .density-toggle,
       .mark,
@@ -4114,6 +4197,7 @@
       }
 
       /* Blueprint control skin: paper controls with ink-line active states. */
+      .theme-toggle,
       .lang-toggle,
       .density-toggle,
       .btn:not(.btn-primary),
@@ -4143,6 +4227,7 @@
         box-shadow: none !important;
       }
 
+      .theme-toggle:hover,
       .lang-toggle:hover,
       .density-toggle:hover,
       .btn:not(.btn-primary):hover,
@@ -4188,6 +4273,7 @@
         background: #EDE5D2 !important;
       }
 
+      .theme-toggle:focus-visible,
       .lang-toggle:focus-visible,
       .density-toggle:focus-visible,
       .btn:focus-visible,
@@ -4303,6 +4389,121 @@
         min-height: var(--button-h) !important;
       }
 
+      html[data-theme="night"] .frame {
+        scrollbar-color: rgba(237, 227, 207, 0.42) transparent;
+      }
+
+      html[data-theme="night"] body {
+        background:
+          linear-gradient(rgba(7, 16, 26, 0.82), rgba(7, 16, 26, 0.82)),
+          url("assets/hyperwriter-whale-address-shell-4k.png") top center / cover no-repeat fixed,
+          #07101a !important;
+        color: var(--ink) !important;
+      }
+
+      html[data-theme="night"] body::before {
+        background-image:
+          linear-gradient(rgba(110, 168, 255, 0.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(110, 168, 255, 0.07) 1px, transparent 1px) !important;
+        opacity: 0.58 !important;
+        mix-blend-mode: screen;
+      }
+
+      html[data-theme="night"] .frame::-webkit-scrollbar-thumb {
+        background: rgba(237, 227, 207, 0.42);
+      }
+
+      html[data-theme="night"] .mark,
+      html[data-theme="night"] .icon-box {
+        background: rgba(12, 21, 34, 0.86);
+      }
+
+      html[data-theme="night"] .capsule,
+      html[data-theme="night"] .panel,
+      html[data-theme="night"] .metric,
+      html[data-theme="night"] .risk-card,
+      html[data-theme="night"] .narrative-item,
+      html[data-theme="night"] .timeline-item,
+      html[data-theme="night"] .heatmap-card-wide,
+      html[data-theme="night"] .behavior-panel {
+        background: var(--panel-bg) !important;
+        border-color: var(--panel-border) !important;
+        color: var(--ink) !important;
+      }
+
+      html[data-theme="night"] .theme-toggle,
+      html[data-theme="night"] .lang-toggle,
+      html[data-theme="night"] .density-toggle,
+      html[data-theme="night"] .btn:not(.btn-primary),
+      html[data-theme="night"] .btn-primary,
+      html[data-theme="night"] .pnl-pill,
+      html[data-theme="night"] .pnl-breakdown button,
+      html[data-theme="night"] .timeline-filter,
+      html[data-theme="night"] .narrative-filter,
+      html[data-theme="night"] .tab,
+      html[data-theme="night"] .mini-action,
+      html[data-theme="night"] .ellipsis,
+      html[data-theme="night"] .behavior-filter-chip,
+      html[data-theme="night"] .action-chip,
+      html[data-theme="night"] .heatmap-action,
+      html[data-theme="night"] .field input,
+      html[data-theme="night"] .semantic-tag,
+      html[data-theme="night"] .popover,
+      html[data-theme="night"] .toast,
+      html[data-theme="night"] .heatmap-tooltip,
+      html[data-theme="night"] .pnl-current,
+      html[data-theme="night"] .hash-row .chip {
+        border-color: var(--ink) !important;
+        background: var(--panel) !important;
+        color: var(--ink) !important;
+      }
+
+      html[data-theme="night"] .theme-toggle:hover,
+      html[data-theme="night"] .lang-toggle:hover,
+      html[data-theme="night"] .density-toggle:hover,
+      html[data-theme="night"] .btn:not(.btn-primary):hover,
+      html[data-theme="night"] .btn-primary:hover,
+      html[data-theme="night"] .pnl-pill:hover,
+      html[data-theme="night"] .pnl-breakdown button:hover,
+      html[data-theme="night"] .timeline-filter:hover,
+      html[data-theme="night"] .narrative-filter:hover,
+      html[data-theme="night"] .tab:hover,
+      html[data-theme="night"] .mini-action:hover,
+      html[data-theme="night"] .ellipsis:hover,
+      html[data-theme="night"] .behavior-filter-chip:hover,
+      html[data-theme="night"] .action-chip:hover,
+      html[data-theme="night"] .heatmap-action:hover,
+      html[data-theme="night"] .field input:hover {
+        background: rgba(31, 43, 62, 0.94) !important;
+      }
+
+      html[data-theme="night"] .pnl-breakdown button[aria-selected="true"],
+      html[data-theme="night"] .timeline-filter[aria-selected="true"],
+      html[data-theme="night"] .tab[aria-selected="true"] {
+        background: var(--ink) !important;
+        color: var(--on-ink) !important;
+        box-shadow: inset 0 -2px 0 var(--cyan) !important;
+      }
+
+      html[data-theme="night"] .flow-node,
+      html[data-theme="night"] .flow-center {
+        border-color: var(--whale-card-border) !important;
+        background: var(--whale-card-bg) !important;
+        color: var(--whale-text) !important;
+      }
+
+      html[data-theme="night"] .flow-node:hover,
+      html[data-theme="night"] .flow-node:focus-visible,
+      html[data-theme="night"] .flow-center:hover,
+      html[data-theme="night"] .flow-center:focus-visible {
+        border-color: var(--flow-color, var(--cyan)) !important;
+        background: rgba(13, 25, 41, 0.98) !important;
+      }
+
+      html[data-theme="night"] .behavior-table th {
+        background: rgba(237, 227, 207, 0.08) !important;
+      }
+
       .writer-motion {
         position: fixed;
         inset: 0;
@@ -4339,6 +4540,16 @@
         transform-origin: center;
         animation: writerDot var(--duration, 12s) ease-in-out var(--delay, 0s) infinite;
       }
+
+      html[data-theme="night"] .writer-motion {
+        opacity: 0.58;
+        mix-blend-mode: screen;
+      }
+
+      html[data-theme="night"] .writer-stroke.ink { stroke: rgba(237, 227, 207, 0.18); }
+      html[data-theme="night"] .writer-stroke.blue { stroke: rgba(110, 168, 255, 0.38); }
+      html[data-theme="night"] .writer-stroke.soft { stroke: rgba(237, 227, 207, 0.1); }
+      html[data-theme="night"] .writer-dot { fill: rgba(110, 168, 255, 0.44); }
 
       .frame {
         z-index: 1;
@@ -4421,6 +4632,7 @@
           </span>
         </a>
         <span class="top-actions">
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle night reading mode">夜读</button>
           <button class="density-toggle" id="densityToggle" type="button" aria-label="Adjust font size">字号 标准</button>
           <button class="lang-toggle" id="languageToggle" type="button" aria-label="Switch language">中文</button>
           <span class="status-pill"><span class="dot" aria-hidden="true"></span>Hyperliquid RPC live</span>
@@ -5126,10 +5338,12 @@
       const positionFilterClear = document.querySelector("#positionFilterClear");
       const languageToggle = document.querySelector("#languageToggle");
       const densityToggle = document.querySelector("#densityToggle");
+      const themeToggle = document.querySelector("#themeToggle");
       const behaviorFilterChip = document.querySelector("#behaviorFilterChip");
       const activeAddressHash = document.querySelector("#activeAddressHash");
       const addressPattern = /^0x[a-fA-F0-9]{40}$/;
       const densityModes = ["standard", "large", "compact"];
+      const themeStorageKey = "hyperwriter-theme";
       const densityLabels = {
         standard: { name: "标准", text: "字号 标准", toast: "字号已切换：标准" },
         large: { name: "放大", text: "字号 放大", toast: "字号已切换：放大" },
@@ -5189,6 +5403,31 @@
       function cycleDensity() {
         const nextIndex = (densityModes.indexOf(activeDensity) + 1) % densityModes.length;
         setDensity(densityModes[nextIndex], true, true);
+      }
+
+      function readStoredTheme() {
+        try {
+          return localStorage.getItem(themeStorageKey) === "night" ? "night" : "day";
+        } catch {
+          return "day";
+        }
+      }
+
+      function applyTheme(theme, persist = true) {
+        const nextTheme = theme === "night" ? "night" : "day";
+        document.documentElement.dataset.theme = nextTheme;
+        if (themeToggle) {
+          themeToggle.textContent = nextTheme === "night" ? "日稿" : "夜读";
+          themeToggle.setAttribute("aria-pressed", String(nextTheme === "night"));
+          themeToggle.setAttribute("title", nextTheme === "night" ? "Switch to day manuscript" : "Switch to night reading");
+        }
+        if (persist) {
+          try {
+            localStorage.setItem(themeStorageKey, nextTheme);
+          } catch {
+            // Ignore private-mode storage failures; the visual switch still works for this session.
+          }
+        }
       }
 
       const copy = {
@@ -5924,9 +6163,14 @@
       renderHeatmap();
       renderNarrative();
       decoratePositions();
+      applyTheme(readStoredTheme(), false);
       applyLanguage("en");
       setDensity(readStoredDensity(), false);
       applyLinkedAddress();
+
+      themeToggle?.addEventListener("click", () => {
+        applyTheme(document.documentElement.dataset.theme === "night" ? "day" : "night");
+      });
 
       densityToggle.addEventListener("click", cycleDensity);
 

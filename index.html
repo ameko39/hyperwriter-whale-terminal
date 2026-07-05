@@ -4,6 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>HyperWriter Whale Terminal</title>
+    <script>
+      (() => {
+        try {
+          if (localStorage.getItem("hyperwriter-theme") === "night") {
+            document.documentElement.dataset.theme = "night";
+          }
+        } catch (error) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=IBM+Plex+Mono:wght@500;600;700&family=Noto+Serif+SC:wght@500;700;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
@@ -25,6 +34,21 @@
         --hand: "Caveat", cursive;
         --shadow: 0.21cqw 0.21cqw 0 rgba(23, 24, 26, 0.86);
         --double: 0 0 0 0.05cqw rgba(23, 24, 26, 0.55), inset 0 0 0 0.16cqw rgba(247, 244, 238, 0.68), inset 0 0 0 0.21cqw rgba(23, 24, 26, 0.38);
+      }
+
+      html[data-theme="night"] {
+        color-scheme: dark;
+        --paper: #07101a;
+        --paper-light: #101827;
+        --ink: #ede3cf;
+        --muted: #a79e8e;
+        --hair: rgba(237, 227, 207, 0.4);
+        --soft: rgba(237, 227, 207, 0.16);
+        --blue: #6ea8ff;
+        --green: #22d68b;
+        --red: #ff5c8a;
+        --shadow: 0.21cqw 0.21cqw 0 rgba(0, 0, 0, 0.62);
+        --double: 0 0 0 0.05cqw rgba(237, 227, 207, 0.38), inset 0 0 0 0.16cqw rgba(16, 24, 39, 0.68), inset 0 0 0 0.21cqw rgba(237, 227, 207, 0.2);
       }
 
       * { box-sizing: border-box; }
@@ -50,6 +74,22 @@
         background-size: 24px 24px;
         opacity: 0.5;
         mix-blend-mode: multiply;
+      }
+
+      html[data-theme="night"] body {
+        background:
+          linear-gradient(rgba(7, 16, 26, 0.8), rgba(7, 16, 26, 0.8)),
+          url("assets/hyperwriter-paper-shell-4k-upscaled.png") center / cover no-repeat fixed,
+          var(--paper);
+        color: var(--ink);
+      }
+
+      html[data-theme="night"] body::before {
+        background-image:
+          linear-gradient(rgba(110, 168, 255, 0.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(110, 168, 255, 0.07) 1px, transparent 1px);
+        opacity: 0.62;
+        mix-blend-mode: screen;
       }
 
       button, input { font: inherit; }
@@ -84,6 +124,11 @@
 
       .sheet::before { left: 8.45%; }
       .sheet::after { right: 8.15%; }
+
+      html[data-theme="night"] .sheet::before,
+      html[data-theme="night"] .sheet::after {
+        background: rgba(237, 227, 207, 0.2);
+      }
 
       .writer-motion {
         position: absolute;
@@ -121,6 +166,16 @@
         transform-origin: center;
         animation: writerDot var(--duration, 12s) ease-in-out var(--delay, 0s) infinite;
       }
+
+      html[data-theme="night"] .writer-motion {
+        opacity: 0.62;
+        mix-blend-mode: screen;
+      }
+
+      html[data-theme="night"] .writer-stroke.ink { stroke: rgba(237, 227, 207, 0.2); }
+      html[data-theme="night"] .writer-stroke.blue { stroke: rgba(110, 168, 255, 0.42); }
+      html[data-theme="night"] .writer-stroke.soft { stroke: rgba(237, 227, 207, 0.1); }
+      html[data-theme="night"] .writer-dot { fill: rgba(110, 168, 255, 0.5); }
 
       @keyframes writerTrace {
         0%, 8% {
@@ -264,6 +319,22 @@
         border-radius: 50%;
         font-family: var(--serif);
         font-size: 0.8cqw;
+      }
+
+      .theme-toggle {
+        min-width: 3.4cqw;
+        height: 1.74cqw;
+        border: 0.05cqw solid rgba(23, 24, 26, 0.48);
+        background: rgba(247, 244, 238, 0.38);
+        color: var(--ink);
+        font-family: var(--mono);
+        font-size: 0.56cqw;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+
+      .theme-toggle:hover {
+        background: rgba(247, 244, 238, 0.66);
       }
 
       .hero {
@@ -824,6 +895,98 @@
         opacity: 1;
       }
 
+      html[data-theme="night"] .topline,
+      html[data-theme="night"] .footline {
+        color: rgba(237, 227, 207, 0.82);
+      }
+
+      html[data-theme="night"] .avatar,
+      html[data-theme="night"] .theme-toggle,
+      html[data-theme="night"] .search-form,
+      html[data-theme="night"] .quick a,
+      html[data-theme="night"] .metrics,
+      html[data-theme="night"] .metric,
+      html[data-theme="night"] .confidence,
+      html[data-theme="night"] .actions a,
+      html[data-theme="night"] .actions button,
+      html[data-theme="night"] .feature h2,
+      html[data-theme="night"] .open,
+      html[data-theme="night"] .cohort-head,
+      html[data-theme="night"] .cohort-foot {
+        border-color: var(--hair);
+      }
+
+      html[data-theme="night"] .theme-toggle,
+      html[data-theme="night"] .search-board,
+      html[data-theme="night"] .search-form,
+      html[data-theme="night"] .quick a,
+      html[data-theme="night"] .cohort,
+      html[data-theme="night"] .feature,
+      html[data-theme="night"] .actions a,
+      html[data-theme="night"] .actions button,
+      html[data-theme="night"] .toast {
+        background: rgba(16, 24, 39, 0.68);
+      }
+
+      html[data-theme="night"] .theme-toggle:hover,
+      html[data-theme="night"] .search-form button:hover,
+      html[data-theme="night"] .quick a:hover,
+      html[data-theme="night"] .actions a:hover,
+      html[data-theme="night"] .actions button:hover {
+        background: rgba(31, 43, 62, 0.9);
+      }
+
+      html[data-theme="night"] .actions .dark {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      html[data-theme="night"] .measure {
+        border-color: rgba(237, 227, 207, 0.18);
+      }
+
+      html[data-theme="night"] .measure::before,
+      html[data-theme="night"] .measure::after {
+        background: rgba(237, 227, 207, 0.25);
+      }
+
+      html[data-theme="night"] .fig,
+      html[data-theme="night"] .metric small,
+      html[data-theme="night"] .wallets,
+      html[data-theme="night"] .feature-copy,
+      html[data-theme="night"] .quick-meta {
+        color: var(--muted);
+      }
+
+      html[data-theme="night"] .hero mark {
+        background: linear-gradient(transparent 43%, rgba(110, 168, 255, 0.26) 43% 88%, transparent 88%);
+      }
+
+      html[data-theme="night"] .search-form input::placeholder {
+        color: rgba(237, 227, 207, 0.55);
+      }
+
+      html[data-theme="night"] .search-form input:focus {
+        box-shadow: inset 0 -0.1cqw 0 rgba(110, 168, 255, 0.74);
+      }
+
+      html[data-theme="night"] .search-form span,
+      html[data-theme="night"] .search-form button {
+        border-color: var(--soft);
+      }
+
+      html[data-theme="night"] .verify {
+        color: var(--paper);
+      }
+
+      html[data-theme="night"] .donut::after {
+        background: var(--paper);
+      }
+
+      html[data-theme="night"] .diagram {
+        color: rgba(237, 227, 207, 0.68);
+      }
+
       @media (max-aspect-ratio: 1.25 / 1) {
         body { overflow-x: hidden; overflow-y: auto; }
         .viewport { height: auto; min-height: 100vh; align-items: start; }
@@ -848,6 +1011,7 @@
         .brand p, .nav, .hero .sub, .feature-copy { font-size: 13px; }
         .nav { margin-top: 24px; flex-wrap: wrap; gap: 18px; }
         .avatar { width: 38px; height: 38px; font-size: 14px; }
+        .theme-toggle { min-width: 58px; height: 34px; font-size: 12px; }
         .hero { margin-top: 62px; }
         .hero h2 { font-size: 38px; white-space: normal; }
         .search-board { width: 100%; margin-top: 30px; }
@@ -922,6 +1086,7 @@
           <a class="alert" href="#">Alerts</a>
           <a href="#">Reports</a>
           <a href="#">Notebook</a>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle night reading mode">夜读</button>
           <span class="avatar">HW</span>
         </nav>
 
@@ -1029,9 +1194,40 @@
       const input = document.querySelector("#addressInput");
       const toast = document.querySelector("#toast");
       const sheet = document.querySelector("#homeSheet");
+      const themeToggle = document.querySelector("#themeToggle");
+      const themeStorageKey = "hyperwriter-theme";
       const whaleDetailPath = "whale-address-manuscript-v2.html";
       const defaultAddress = "0x0a6a8d4e2c91b7f3a5d0c49e63b118f80a6a6d5c";
       const addressPattern = /^0x[a-fA-F0-9]{40}$/;
+
+      function readStoredTheme() {
+        try {
+          return localStorage.getItem(themeStorageKey) === "night" ? "night" : "day";
+        } catch (error) {
+          return "day";
+        }
+      }
+
+      function applyTheme(theme, persist = true) {
+        const nextTheme = theme === "night" ? "night" : "day";
+        document.documentElement.dataset.theme = nextTheme;
+        if (themeToggle) {
+          themeToggle.textContent = nextTheme === "night" ? "日稿" : "夜读";
+          themeToggle.setAttribute("aria-pressed", String(nextTheme === "night"));
+          themeToggle.setAttribute("title", nextTheme === "night" ? "Switch to day manuscript" : "Switch to night reading");
+        }
+        if (persist) {
+          try {
+            localStorage.setItem(themeStorageKey, nextTheme);
+          } catch (error) {}
+        }
+      }
+
+      themeToggle?.addEventListener("click", () => {
+        applyTheme(document.documentElement.dataset.theme === "night" ? "day" : "night");
+      });
+
+      applyTheme(readStoredTheme(), false);
 
       function showToast(message) {
         toast.textContent = message;
